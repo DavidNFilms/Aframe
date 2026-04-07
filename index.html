@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D Model Viewer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div id="instructions">Drag: rotate • Shift+Drag: move • Scroll: scale • Double-click: reset</div>
+    <a-scene id="scene" background="color: #111318" renderer="antialias: true; colorManagement: true">
+      <a-assets timeout="30000">
+        <a-asset-item id="mainModel" src="aerobatic_airplane.glb"></a-asset-item>
+      </a-assets>
+
+      <a-entity id="cameraRig" position="0 1.4 5">
+        <a-camera id="camera" look-controls="enabled: false" wasd-controls="enabled: false"></a-camera>
+      </a-entity>
+
+      <a-entity light="type: ambient; intensity: 0.75; color: #ffffff"></a-entity>
+      <a-entity position="6 10 6" light="type: directional; intensity: 1.0"></a-entity>
+
+      <a-plane rotation="-90 0 0" width="50" height="50" material="shader: standard; color: #1b1e26; roughness: 1"></a-plane>
+
+      <a-entity
+        id="model"
+        gltf-model="#mainModel"
+        position="0 0 0"
+        rotation="0 0 0"
+        scale="1 1 1"
+      ></a-entity>
+    </a-scene>
+  </body>
+</html>
